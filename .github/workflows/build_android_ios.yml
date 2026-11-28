@@ -1,0 +1,51 @@
+name: BirNet Android APK & iOS IPA Derle
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main, master ]
+
+jobs:
+  build-android-apk:
+    name: Android APK Derle (Ubuntu)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v3
+        with:
+          gradle-version: '8.5'
+      - name: BirNetNOC.apk Derle
+        run: |
+          AND_DIR=$(find . -maxdepth 3 -type d -name "Android_APK_Projesi" | head -n 1)
+          cd "$AND_DIR"
+          gradle assembleDebug
+          mkdir -p "$GITHUB_WORKSPACE/dist_mobile"
+          cp app/build/outputs/apk/debug/app-debug.apk "$GITHUB_WORKSPACE/dist_mobile/BirNetNOC-v12.0-Android.apk"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: BirNetNOC-Android-APK
+          path: dist_mobile/BirNetNOC-v12.0-Android.apk
+
+  build-ios-ipa:
+    name: iOS IPA Derle (macOS)
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: BirNetNOC.ipa Derle
+        run: |
+          IOS_DIR=$(find . -maxdepth 3 -type d -name "iOS_Uygulama_Projesi" | head -n 1)
+          cd "$IOS_DIR"
+          brew install xcodegen
+          xcodegen generate
+          xcodebuild -project BirNetNOC.xcodeproj -scheme BirNetNOC -configuration Release -sdk iphoneos -derivedDataPath build CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build
+          mkdir -p Payload "$GITHUB_WORKSPACE/dist_mobile"
+          cp -R build/Build/Products/Release-iphoneos/BirNetNOC.app Payload/
+          zip -r "$GITHUB_WORKSPACE/dist_mobile/BirNetNOC-v12.0-iOS.ipa" Payload
+      - uses: actions/upload-artifact@v4
+        with:
+          name: BirNetNOC-iOS-IPA
+          path: dist_mobile/BirNetNOC-v12.0-iOS.ipa
