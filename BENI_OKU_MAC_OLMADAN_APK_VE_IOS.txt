@@ -1,0 +1,36 @@
+====================================================================
+  BirNet Kurumsal NOC v12.0 — MAC OLMADAN ANDROID APK & iOS IPA
+====================================================================
+
+1) ANINDA KURULUM (EN HIZLI — 10 SANIYE, MAC / BILGISAYAR GEREKMEZ)
+--------------------------------------------------------------------
+iPhone (iOS):
+  - Safari'den BirNet NOC adresini acin (veya paneldeki Mobil QR'i okutun).
+  - Alt ortadaki "Paylas" simgesine dokunun -> "Ana Ekrana Ekle" deyin.
+  - Ana ekranda BirNet simgesi olusur ve adres cubuksuz tam ekran uygulama
+    olarak calisir.
+
+Android:
+  - Chrome'dan paneli acin -> sag ust uc nokta -> "Uygulamayi Yukle" /
+    "Ana Ekrana Ekle".
+
+2) MAC OLMADAN GERCEK .APK VE .IPA URETME (UCRETSIZ GITHUB BULUT)
+--------------------------------------------------------------------
+Bu paketteki .github/workflows/build_android_ios.yml dosyasi, GitHub'in
+ucretsiz bulut Ubuntu ve macOS sunucularinda hem Android APK hem iOS IPA
+dosyalarini otomatik derler (evinizde Mac olmasina gerek yoktur):
+
+  Adim 1: https://github.com adresinde ucretsiz yeni bir depo (Repository) acin.
+  Adim 2: Bu ZIP'in icindeki tum dosya ve klasorleri (.github klasoru dahil!)
+          depoya yukleyin (Upload files veya git push).
+  Adim 3: GitHub'da ustteki "Actions" sekmesine tiklayin.
+  Adim 4: "BirNet Android APK & iOS IPA Derle" is akisini secip
+          "Run workflow" butonuna basin (yaklasik 3-4 dakika surer).
+  Adim 5: Bitis ekraninda "Artifacts" bolumunden iki dosyayi indirin:
+            * BirNetNOC-Android-APK  -> BirNetNOC-v12.0-Android.apk
+            * BirNetNOC-iOS-IPA      -> BirNetNOC-v12.0-iOS.ipa
+
+  iPhone'a .ipa yukleme (Windows'tan, Mac olmadan):
+    - Windows bilgisayariniza ucretsiz Sideloadly (https://sideloadly.io) veya
+      AltStore kurup iPhone'u USB ile baglayin ve BirNetNOC-v12.0-iOS.ipa
+      dosyasini surukleyip yukleyin.
